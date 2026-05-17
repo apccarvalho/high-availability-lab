@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Servidor Web 3</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #F3E5F5; }
+        .server { color: #7B1FA2; font-size: 28px; font-weight: bold; }
+        .status { color: #4CAF50; font-size: 18px; }
+        .box { 
+            background: white; 
+            border-radius: 10px; 
+            padding: 30px; 
+            max-width: 500px; 
+            margin: 0 auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1 style="color: #7B1FA2;">Servidor Web 3</h1>
+        <p class="server">Host: web_server_3</p>
+        <p class="status">Status: ATIVO</p>
+        <p>Timestamp: <span id="timestamp"></span></p>
+        <hr>
+        <p><strong>Load Balancer</strong> - Round Robin</p>
+    </div>
+    <script>
+        document.getElementById('timestamp').textContent = new Date().toLocaleString('pt-BR');
+    </script>
+</body>
+</html>
