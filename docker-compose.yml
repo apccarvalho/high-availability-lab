@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  loadbalancer:
+    image: nginx:alpine
+    container_name: lb_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - webnet
+    depends_on:
+      - web1
+      - web2
+      - web3
+
+  web1:
+    image: nginx:alpine
+    container_name: web_server_1
+    volumes:
+      - ./web1/index.html:/usr/share/nginx/html/index.html
+    networks:
+      - webnet
+    environment:
+      - SERVER_ID=WebServer1
+
+  web2:
+    image: nginx:alpine
+    container_name: web_server_2
+    volumes:
+      - ./web2/index.html:/usr/share/nginx/html/index.html
+    networks:
+      - webnet
+    environment:
+      - SERVER_ID=WebServer2
+
+  web3:
+    image: nginx:alpine
+    container_name: web_server_3
+    volumes:
+      - ./web3/index.html:/usr/share/nginx/html/index.html
+    networks:
+      - webnet
+    environment:
+      - SERVER_ID=WebServer3
+
+networks:
+  webnet:
+    driver: bridge
